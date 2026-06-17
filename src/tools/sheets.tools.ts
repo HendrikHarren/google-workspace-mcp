@@ -404,6 +404,7 @@ export function registerSheetsTools(options: SheetsToolOptions) {
 
         const driveResponse = await drive.files.create({
           requestBody: spreadsheetMetadata,
+          supportsAllDrives: true,
           fields: 'id,name,webViewLink',
         });
 
@@ -747,6 +748,8 @@ export function registerSheetsTools(options: SheetsToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy,
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields:
             'files(id,name,modifiedTime,createdTime,size,webViewLink,owners(displayName,emailAddress))',
         });

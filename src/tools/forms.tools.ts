@@ -58,6 +58,8 @@ export function registerFormsTools(options: FormsToolOptions) {
         q: queryString,
         pageSize: args.maxResults,
         orderBy,
+        supportsAllDrives: true,
+        includeItemsFromAllDrives: true,
         fields: 'files(id, name, createdTime, modifiedTime, owners, webViewLink)',
       });
 

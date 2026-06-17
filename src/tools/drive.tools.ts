@@ -85,6 +85,8 @@ export function registerDriveTools(options: DriveToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy,
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields:
             'files(id,name,modifiedTime,createdTime,size,webViewLink,owners(displayName,emailAddress))',
         });
@@ -191,6 +193,8 @@ export function registerDriveTools(options: DriveToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy,
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields: 'files(id,name,modifiedTime,createdTime,webViewLink,owners(displayName),parents)',
         });
 
@@ -279,6 +283,8 @@ export function registerDriveTools(options: DriveToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy: 'modifiedTime desc',
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields:
             'files(id,name,modifiedTime,createdTime,webViewLink,owners(displayName),lastModifyingUser(displayName))',
         });
@@ -337,6 +343,7 @@ export function registerDriveTools(options: DriveToolOptions) {
       try {
         const response = await drive.files.get({
           fileId: args.documentId,
+          supportsAllDrives: true,
           fields:
             'id,name,description,mimeType,size,createdTime,modifiedTime,webViewLink,owners(displayName,emailAddress),lastModifyingUser(displayName,emailAddress),shared,parents,version',
         });
@@ -431,6 +438,7 @@ export function registerDriveTools(options: DriveToolOptions) {
 
         const response = await drive.files.create({
           requestBody: folderMetadata,
+          supportsAllDrives: true,
           fields: 'id,name,parents,webViewLink',
         });
 
@@ -513,6 +521,8 @@ export function registerDriveTools(options: DriveToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy: 'folder,name',
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields: 'files(id,name,mimeType,size,modifiedTime,webViewLink,owners(displayName))',
         });
 
@@ -624,6 +634,7 @@ export function registerDriveTools(options: DriveToolOptions) {
       try {
         const response = await drive.files.get({
           fileId: args.folderId,
+          supportsAllDrives: true,
           fields:
             'id,name,mimeType,description,createdTime,modifiedTime,webViewLink,owners(displayName,emailAddress),lastModifyingUser(displayName),shared,parents',
         });
@@ -718,6 +729,7 @@ export function registerDriveTools(options: DriveToolOptions) {
       try {
         const fileInfo = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'name,parents,mimeType',
         });
 
@@ -733,6 +745,7 @@ export function registerDriveTools(options: DriveToolOptions) {
           fileId: args.fileId,
           addParents: args.newParentId,
           removeParents,
+          supportsAllDrives: true,
           fields: 'id,name,parents',
         });
 
@@ -792,6 +805,7 @@ export function registerDriveTools(options: DriveToolOptions) {
       try {
         const originalFile = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'name,parents',
         });
 
@@ -808,6 +822,7 @@ export function registerDriveTools(options: DriveToolOptions) {
         const response = await drive.files.copy({
           fileId: args.fileId,
           requestBody: copyMetadata,
+          supportsAllDrives: true,
           fields: 'id,name,webViewLink,mimeType',
         });
 
@@ -874,6 +889,7 @@ export function registerDriveTools(options: DriveToolOptions) {
           requestBody: {
             name: args.newName,
           },
+          supportsAllDrives: true,
           fields: 'id,name,webViewLink,mimeType',
         });
 
@@ -933,6 +949,7 @@ export function registerDriveTools(options: DriveToolOptions) {
       try {
         const fileInfo = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'name,mimeType',
         });
 
@@ -941,6 +958,7 @@ export function registerDriveTools(options: DriveToolOptions) {
 
         await drive.files.update({
           fileId: args.fileId,
+          supportsAllDrives: true,
           requestBody: {
             trashed: true,
           },
@@ -1005,6 +1023,7 @@ export function registerDriveTools(options: DriveToolOptions) {
 
         const response = await drive.files.create({
           requestBody: documentMetadata,
+          supportsAllDrives: true,
           fields: 'id,name,webViewLink',
         });
 
@@ -1102,6 +1121,7 @@ export function registerDriveTools(options: DriveToolOptions) {
         const response = await drive.files.copy({
           fileId: args.templateId,
           requestBody: copyMetadata,
+          supportsAllDrives: true,
           fields: 'id,name,webViewLink',
         });
 
@@ -1263,6 +1283,7 @@ export function registerDriveTools(options: DriveToolOptions) {
             mimeType: uploadMimeType,
             body: createReadStream(pathValidation.resolvedPath),
           },
+          supportsAllDrives: true,
           fields: 'id,name,mimeType,size,webViewLink,webContentLink',
         });
 
@@ -1372,6 +1393,7 @@ export function registerDriveTools(options: DriveToolOptions) {
         // Get file metadata first
         const metadata = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'id,name,mimeType,size',
         });
 
@@ -1418,7 +1440,7 @@ export function registerDriveTools(options: DriveToolOptions) {
         } else {
           // Binary files can be downloaded directly
           response = await drive.files.get(
-            { fileId: args.fileId, alt: 'media' },
+            { fileId: args.fileId, alt: 'media', supportsAllDrives: true },
             { responseType: 'stream' }
           );
         }
@@ -1504,6 +1526,7 @@ export function registerDriveTools(options: DriveToolOptions) {
         // Get file info first
         const fileInfo = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'id,name,mimeType,webViewLink,webContentLink',
         });
 
@@ -1523,12 +1546,14 @@ export function registerDriveTools(options: DriveToolOptions) {
         // For "anyoneWithLink", we still use type "anyone" but the link is not discoverable
         await drive.permissions.create({
           fileId: args.fileId,
+          supportsAllDrives: true,
           requestBody: permissionBody,
         });
 
         // Get the updated file with links
         const updatedFile = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'id,webViewLink,webContentLink',
         });
 
@@ -1667,6 +1692,8 @@ export function registerDriveTools(options: DriveToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy: 'modifiedTime desc',
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields:
             'files(id,name,mimeType,size,modifiedTime,webViewLink,owners(displayName),lastModifyingUser(displayName))',
         });
@@ -1851,6 +1878,8 @@ export function registerDriveTools(options: DriveToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy,
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields:
             'files(id,name,mimeType,size,modifiedTime,webViewLink,owners(displayName),parents)',
         });

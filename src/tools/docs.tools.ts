@@ -1360,6 +1360,7 @@ export function registerDocsTools(options: DocsToolOptions) {
           try {
             const docInfo = await drive.files.get({
               fileId: args.documentId,
+              supportsAllDrives: true,
               fields: 'parents',
             });
             if (docInfo.data.parents && docInfo.data.parents.length > 0) {

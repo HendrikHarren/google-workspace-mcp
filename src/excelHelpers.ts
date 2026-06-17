@@ -31,6 +31,7 @@ export async function downloadAndParseExcel(
   // First get file metadata to verify it's an Excel file
   const metadataResponse = await drive.files.get({
     fileId,
+    supportsAllDrives: true,
     fields: 'id,name,mimeType',
   });
 
@@ -45,7 +46,7 @@ export async function downloadAndParseExcel(
   }
 
   // Download the file content
-  const response = await drive.files.get({ fileId, alt: 'media' }, { responseType: 'arraybuffer' });
+  const response = await drive.files.get({ fileId, alt: 'media', supportsAllDrives: true }, { responseType: 'arraybuffer' });
 
   // Parse with xlsx
   const workbook = XLSX.read(response.data as ArrayBuffer, { type: 'array' });
@@ -75,6 +76,7 @@ export async function uploadExcel(
   // Upload back to Drive
   await drive.files.update({
     fileId,
+    supportsAllDrives: true,
     media: {
       mimeType,
       body: bufferToStream(buffer),

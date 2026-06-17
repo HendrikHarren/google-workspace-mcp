@@ -412,6 +412,7 @@ export function registerExcelTools(options: ExcelToolOptions) {
         // Get file metadata
         const metadataResponse = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'id,name,mimeType,size,createdTime,modifiedTime,owners(displayName,emailAddress)',
         });
 
@@ -644,6 +645,7 @@ export function registerExcelTools(options: ExcelToolOptions) {
         // Get original file metadata
         const originalFile = await drive.files.get({
           fileId: args.fileId,
+          supportsAllDrives: true,
           fields: 'name,mimeType,parents',
         });
 
@@ -669,6 +671,7 @@ export function registerExcelTools(options: ExcelToolOptions) {
             mimeType: 'application/vnd.google-apps.spreadsheet',
             parents: args.parentFolderId ? [args.parentFolderId] : originalFile.data.parents,
           },
+          supportsAllDrives: true,
           fields: 'id,name,webViewLink',
         });
 
@@ -740,6 +743,8 @@ export function registerExcelTools(options: ExcelToolOptions) {
           q: queryString,
           pageSize: args.maxResults,
           orderBy: 'modifiedTime desc',
+          supportsAllDrives: true,
+          includeItemsFromAllDrives: true,
           fields:
             'files(id,name,mimeType,size,modifiedTime,createdTime,owners(displayName,emailAddress))',
         });

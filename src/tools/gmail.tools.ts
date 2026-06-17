@@ -1903,6 +1903,7 @@ export function registerGmailTools(options: GmailToolOptions) {
             mimeType: attachmentMimeType,
             body: bufferStream,
           },
+          supportsAllDrives: true,
           fields: 'id,name,webViewLink,mimeType,size',
         });
 

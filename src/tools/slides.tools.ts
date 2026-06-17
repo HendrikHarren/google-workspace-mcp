@@ -58,6 +58,8 @@ export function registerSlidesTools(options: SlidesToolOptions) {
         q: queryString,
         pageSize: args.maxResults,
         orderBy,
+        supportsAllDrives: true,
+        includeItemsFromAllDrives: true,
         fields: 'files(id, name, createdTime, modifiedTime, owners, webViewLink)',
       });
 
